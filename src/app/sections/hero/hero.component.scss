@@ -47,12 +47,19 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 0.4rem 1.5rem;
   font-size: 0.92rem;
   color: var(--ink);
 }
-.hero__contacts li strong { color: var(--navy); }
+.hero__contacts li {
+  overflow-wrap: anywhere;
+}
+.hero__contacts li strong {
+  color: var(--navy);
+  white-space: nowrap;
+  margin-right: 0.25rem;
+}
 
 .hero__photo img {
   width: clamp(180px, 24vw, 280px);
