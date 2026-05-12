@@ -89,7 +89,3 @@ export const skills: readonly SkillCategory[] = [
   },
 ];
 
-export const softSkills = {
-  en: ['Critical thinking', 'Leadership', 'Time management', 'Problem-solving', 'Teamwork', 'Adaptability', 'Security mindset'],
-  sk: ['Kritické myslenie', 'Líderstvo', 'Time management', 'Riešenie problémov', 'Tímová práca', 'Adaptabilita', 'Security mindset'],
-} as const;

@@ -1,15 +1,18 @@
 .skills__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
+  column-width: 240px;
+  column-gap: 0.85rem;
+}
+.skills__card {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 0.85rem;
+  padding: 0.85rem 1rem;
 }
 .skills__card h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
   color: var(--navy);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 .skills__list {
   list-style: none;
@@ -17,27 +20,5 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-}
-.skills__soft {
-  margin-top: 1.25rem;
-  padding: 1rem 1.25rem;
-  background: var(--navy);
-  color: #fff;
-  border-radius: var(--radius-md);
-}
-.skills__soft h3 {
-  margin: 0 0 0.75rem;
-  color: #fff;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.skills__soft .tag {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-.skills__soft .tag--teal {
-  background: var(--teal);
-  color: #fff;
+  gap: 0.3rem;
 }

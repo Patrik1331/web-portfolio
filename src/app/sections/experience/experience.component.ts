@@ -3,6 +3,45 @@ import { AnchorScrollDirective } from '../../components/anchor-scroll.directive'
 import { workExperience } from '../../data/experience.data';
 import { sabbatical } from '../../data/about.data';
 import { LocaleService } from '../../services/locale.service';
+import type { I18nList, I18nString, WorkExperience } from '../../models/types';
+
+interface TimelineItem {
+  id: string;
+  isSabbatical: boolean;
+  start: string;
+  end: string;
+  startKey: number;
+  title: I18nString;
+  subtitle?: string;
+  subtitleI18n?: I18nString;
+  location?: I18nString;
+  description?: I18nString;
+  body?: I18nString;
+  highlights?: I18nList;
+  contact?: { name: string; email: string };
+}
+
+function toKey(date: string): number {
+  // 'MM/YYYY' → YYYYMM
+  const [mm, yyyy] = date.split('/');
+  return Number(yyyy) * 100 + Number(mm);
+}
+
+function fromWork(job: WorkExperience): TimelineItem {
+  return {
+    id: job.id,
+    isSabbatical: false,
+    start: job.start,
+    end: job.end,
+    startKey: toKey(job.start),
+    title: job.role,
+    subtitle: job.company,
+    location: job.location,
+    description: job.description,
+    highlights: job.highlights,
+    contact: job.contact,
+  };
+}
 
 @Component({
   selector: 'app-experience',
@@ -18,52 +57,55 @@ import { LocaleService } from '../../services/locale.service';
         </header>
 
         <ol class="timeline">
-          @for (job of items; track job.id) {
+          @for (item of items; track item.id) {
             <li class="timeline__item">
-              <div class="timeline__dot" aria-hidden="true"></div>
-              <article class="timeline__card card">
+              <div
+                class="timeline__dot"
+                [class.timeline__dot--teal]="item.isSabbatical"
+                aria-hidden="true"></div>
+              <article
+                class="timeline__card card"
+                [class.timeline__card--sabbatical]="item.isSabbatical">
                 <header class="timeline__head">
                   <div>
-                    <h3>{{ locale.t(job.role) }}</h3>
-                    <p class="timeline__company">{{ job.company }}</p>
+                    <h3>{{ locale.t(item.title) }}</h3>
+                    @if (item.subtitle) {
+                      <p class="timeline__company">{{ item.subtitle }}</p>
+                    } @else if (item.subtitleI18n) {
+                      <p class="timeline__company">{{ locale.t(item.subtitleI18n) }}</p>
+                    }
                   </div>
-                  <p class="timeline__dates">{{ job.start }} – {{ job.end }}</p>
+                  <p class="timeline__dates">{{ item.start }} – {{ item.end }}</p>
                 </header>
-                <p class="timeline__meta">{{ locale.t(job.location) }}</p>
-                @if (job.description) {
-                  <p>{{ locale.t(job.description) }}</p>
+                @if (item.location) {
+                  <p class="timeline__meta">{{ locale.t(item.location) }}</p>
                 }
-                @if (job.highlights) {
+                @if (item.description) {
+                  <p>{{ locale.t(item.description) }}</p>
+                }
+                @if (item.body) {
+                  <p>{{ locale.t(item.body) }}</p>
+                }
+                @if (item.highlights) {
                   <ul class="timeline__highlights">
-                    @for (h of locale.tList(job.highlights); track h) {
+                    @for (h of locale.tList(item.highlights); track h) {
                       <li>{{ h }}</li>
                     }
                   </ul>
                 }
-                @if (job.contact) {
+                @if (item.contact) {
                   <p class="timeline__contact">
                     <strong>{{ locale.ui('label_contact_ref') }}:</strong>
-                    {{ job.contact.name }} —
-                    <a [href]="'mailto:' + job.contact.email">{{ job.contact.email }}</a>
+                    {{ item.contact.name }} —
+                    <a [href]="'mailto:' + item.contact.email">{{ item.contact.email }}</a>
                   </p>
+                }
+                @if (item.isSabbatical) {
+                  <a href="#personal" class="timeline__link">→ {{ locale.ui('nav_personal') }}</a>
                 }
               </article>
             </li>
           }
-          <li class="timeline__item timeline__item--sabbatical">
-            <div class="timeline__dot timeline__dot--teal" aria-hidden="true"></div>
-            <article class="timeline__card card timeline__card--sabbatical">
-              <header class="timeline__head">
-                <div>
-                  <h3>{{ locale.t(sabbatical.title) }}</h3>
-                  <p class="timeline__company">{{ locale.t(sabbatical.subtitle) }}</p>
-                </div>
-                <p class="timeline__dates">{{ sabbatical.start }} – {{ sabbatical.end }}</p>
-              </header>
-              <p>{{ locale.t(sabbatical.body) }}</p>
-              <a href="#personal" class="timeline__link">→ {{ locale.ui('nav_personal') }}</a>
-            </article>
-          </li>
         </ol>
       </div>
     </section>
@@ -72,6 +114,17 @@ import { LocaleService } from '../../services/locale.service';
 })
 export class ExperienceComponent {
   protected readonly locale = inject(LocaleService);
-  protected readonly items = workExperience;
-  protected readonly sabbatical = sabbatical;
+  protected readonly items: readonly TimelineItem[] = [
+    ...workExperience.map(fromWork),
+    {
+      id: 'sabbatical',
+      isSabbatical: true,
+      start: sabbatical.start,
+      end: sabbatical.end,
+      startKey: toKey(sabbatical.start),
+      title: sabbatical.title,
+      subtitleI18n: sabbatical.subtitle,
+      body: sabbatical.body,
+    } satisfies TimelineItem,
+  ].sort((a, b) => b.startKey - a.startKey);
 }

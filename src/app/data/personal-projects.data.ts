@@ -2,6 +2,57 @@ import type { PersonalProject } from '../models/types';
 
 export const personalProjects: readonly PersonalProject[] = [
   {
+    id: 'ai-cli',
+    name: {
+      en: 'AI CLI & Agent Ecosystem — Expertise',
+      sk: 'AI CLI a agentový ekosystém — odbornosť',
+    },
+    status: { en: '2026 — present', sk: '2026 — súčasnosť' },
+    summary: {
+      en: 'Hands-on expertise with Claude Code internals, prompt and agent engineering, and the MCP protocol — used daily for real automation.',
+      sk: 'Praktická skúsenosť s vnútrom Claude Code, prompt a agentovým inžinierstvom a MCP protokolom — používané denne na reálnu automatizáciu.',
+    },
+    highlights: {
+      en: [
+        'Claude Code internals: agents, skills, slash commands, hooks, settings.json configuration, custom status lines, MCP server wiring, permission modes, background tasks.',
+        'Prompt & agent engineering: agent role design, subagent delegation, context budgeting, usage-limit protocols, token-optimization patterns.',
+        'MCP protocol: server & tool design, schema definition, OAuth integration (Spotify MCP above).',
+        'Automation design: event-driven hooks, workflow orchestration across Notion / ClickUp / Google Calendar / GitHub / Gmail MCPs.',
+      ],
+      sk: [
+        'Vnútro Claude Code: agenti, skilly, slash príkazy, hooky, konfigurácia settings.json, vlastné status lines, napojenie MCP serverov, permission módy a background úlohy.',
+        'Prompt a agentové inžinierstvo: dizajn rolí agentov, subagent delegácia, context budgeting, usage-limit protokoly, token-optimizačné vzory.',
+        'MCP protokol: dizajn servera a nástrojov, definícia schém, OAuth integrácia (Spotify MCP vyššie).',
+        'Dizajn automatizácie: event-driven hooky, orchestrácia workflow naprieč MCP serverami pre Notion / ClickUp / Google Calendar / GitHub / Gmail.',
+      ],
+    },
+  },
+  {
+    id: 'personal-crm',
+    name: { en: 'Personal CRM', sk: 'Osobné CRM' },
+    status: { en: '2025 — present', sk: '2025 — súčasnosť' },
+    summary: {
+      en: 'Full-stack CRM I designed and ship as my main personal product — security-baseline first.',
+      sk: 'Plno-stack CRM, ktoré som navrhol a vyvíjam ako svoj hlavný osobný produkt — s dôrazom na bezpečnostný základ.',
+    },
+    highlights: {
+      en: [
+        'Full-stack Angular 21 + Node.js / Express + PostgreSQL + Docker.',
+        'Multi-environment Docker topology (dev / e2e / prod) with isolated port allocation and per-env .env files.',
+        'Security baseline: JWT auth with guards & interceptors, parameterized SQL only, CORS whitelist, Helmet.js, rate limiting, Zod input validation at boundaries, soft deletes, .env never committed. Dedicated security-audit milestone (v0.9.0).',
+        'Playwright E2E suite; feature-branch Git workflow with version tagging on every main merge.',
+      ],
+      sk: [
+        'Plno-stack Angular 21 + Node.js / Express + PostgreSQL + Docker.',
+        'Multi-environment Docker topológia (dev / e2e / prod) s izolovanou alokáciou portov a per-env .env súbormi.',
+        'Bezpečnostný základ: JWT autentifikácia so strážcami a interceptormi, výhradne parametrizované SQL, CORS whitelist, Helmet.js, rate limiting, Zod validácia vstupov na hraniciach, soft delete, .env nikdy v repe. Samostatný míľnik bezpečnostného auditu (v0.9.0).',
+        'Playwright E2E sada; feature-branch Git workflow s verziovaním pri každom merge do main.',
+      ],
+    },
+    stack: ['Angular 21', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'JWT', 'Helmet', 'Zod', 'Playwright'],
+    link: { label: 'github.com/Patrik1331/personal-crm', url: 'https://github.com/Patrik1331/personal-crm' },
+  },
+  {
     id: 'do-cloud',
     name: {
       en: 'Digital Ocean — Self-Hosted Cloud Services',
@@ -31,31 +82,6 @@ export const personalProjects: readonly PersonalProject[] = [
       sk: 'Linux admin, Docker deploymenty, reverzný proxy, DNS, alerting pipeline.',
     },
     stack: ['Docker', 'Linux', 'Caddy / Nginx', 'rclone', 'FileBrowser', 'Uptime Kuma', 'Signal CLI'],
-  },
-  {
-    id: 'personal-crm',
-    name: { en: 'Personal CRM', sk: 'Osobné CRM' },
-    status: { en: '2025 — present', sk: '2025 — súčasnosť' },
-    summary: {
-      en: 'Full-stack CRM I designed and ship as my main personal product — security-baseline first.',
-      sk: 'Plno-stack CRM, ktoré som navrhol a vyvíjam ako svoj hlavný osobný produkt — s dôrazom na bezpečnostný základ.',
-    },
-    highlights: {
-      en: [
-        'Full-stack Angular 21 + Node.js / Express + PostgreSQL + Docker.',
-        'Multi-environment Docker topology (dev / e2e / prod) with isolated port allocation and per-env .env files.',
-        'Security baseline: JWT auth with guards & interceptors, parameterized SQL only, CORS whitelist, Helmet.js, rate limiting, Zod input validation at boundaries, soft deletes, .env never committed. Dedicated security-audit milestone (v0.9.0).',
-        'Playwright E2E suite; feature-branch Git workflow with version tagging on every main merge.',
-      ],
-      sk: [
-        'Plno-stack Angular 21 + Node.js / Express + PostgreSQL + Docker.',
-        'Multi-environment Docker topológia (dev / e2e / prod) s izolovanou alokáciou portov a per-env .env súbormi.',
-        'Bezpečnostný základ: JWT autentifikácia so strážcami a interceptormi, výhradne parametrizované SQL, CORS whitelist, Helmet.js, rate limiting, Zod validácia vstupov na hraniciach, soft delete, .env nikdy v repe. Samostatný míľnik bezpečnostného auditu (v0.9.0).',
-        'Playwright E2E sada; feature-branch Git workflow s verziovaním pri každom merge do main.',
-      ],
-    },
-    stack: ['Angular 21', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'JWT', 'Helmet', 'Zod', 'Playwright'],
-    link: { label: 'github.com/Patrik1331/personal-crm', url: 'https://github.com/Patrik1331/personal-crm' },
   },
   {
     id: 'rpi-devops',
@@ -105,31 +131,5 @@ export const personalProjects: readonly PersonalProject[] = [
       ],
     },
     stack: ['Model Context Protocol', 'OAuth 2.0', 'Spotify Web API', 'TypeScript / Node.js'],
-  },
-  {
-    id: 'ai-cli',
-    name: {
-      en: 'AI CLI & Agent Ecosystem — Expertise',
-      sk: 'AI CLI a agentový ekosystém — odbornosť',
-    },
-    status: { en: '2026 — present', sk: '2026 — súčasnosť' },
-    summary: {
-      en: 'Hands-on expertise with Claude Code internals, prompt and agent engineering, and the MCP protocol — used daily for real automation.',
-      sk: 'Praktická skúsenosť s vnútrom Claude Code, prompt a agentovým inžinierstvom a MCP protokolom — používané denne na reálnu automatizáciu.',
-    },
-    highlights: {
-      en: [
-        'Claude Code internals: agents, skills, slash commands, hooks, settings.json configuration, custom status lines, MCP server wiring, permission modes, background tasks.',
-        'Prompt & agent engineering: agent role design, subagent delegation, context budgeting, usage-limit protocols, token-optimization patterns.',
-        'MCP protocol: server & tool design, schema definition, OAuth integration (Spotify MCP above).',
-        'Automation design: event-driven hooks, workflow orchestration across Notion / ClickUp / Google Calendar / GitHub / Gmail MCPs.',
-      ],
-      sk: [
-        'Vnútro Claude Code: agenti, skilly, slash príkazy, hooky, konfigurácia settings.json, vlastné status lines, napojenie MCP serverov, permission módy a background úlohy.',
-        'Prompt a agentové inžinierstvo: dizajn rolí agentov, subagent delegácia, context budgeting, usage-limit protokoly, token-optimizačné vzory.',
-        'MCP protokol: dizajn servera a nástrojov, definícia schém, OAuth integrácia (Spotify MCP vyššie).',
-        'Dizajn automatizácie: event-driven hooky, orchestrácia workflow naprieč MCP serverami pre Notion / ClickUp / Google Calendar / GitHub / Gmail.',
-      ],
-    },
   },
 ];

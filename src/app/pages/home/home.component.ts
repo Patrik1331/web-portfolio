@@ -12,7 +12,6 @@ import { SkillsComponent } from '../../sections/skills/skills.component';
 import { ExperienceComponent } from '../../sections/experience/experience.component';
 import { PersonalComponent } from '../../sections/personal/personal.component';
 import { ProjectsComponent } from '../../sections/projects/projects.component';
-import { EducationComponent } from '../../sections/education/education.component';
 import { ContactComponent } from '../../sections/contact/contact.component';
 
 @Component({
@@ -26,7 +25,6 @@ import { ContactComponent } from '../../sections/contact/contact.component';
     ExperienceComponent,
     PersonalComponent,
     ProjectsComponent,
-    EducationComponent,
     ContactComponent,
   ],
   template: `
@@ -36,7 +34,6 @@ import { ContactComponent } from '../../sections/contact/contact.component';
     <app-experience />
     <app-personal />
     <app-projects />
-    <app-education />
     <app-contact />
   `,
 })

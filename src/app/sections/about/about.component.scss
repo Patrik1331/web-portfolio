@@ -1,43 +1,9 @@
-.about__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-}
 .about__copy p {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--ink);
-  margin-bottom: 1rem;
-  max-width: 65ch;
+  margin-bottom: 0.85rem;
+  max-width: 75ch;
 }
-.about__aside {
-  border-left: 4px solid var(--teal);
-  padding: 1.5rem;
-}
-.about__aside h3 {
-  margin: 0.25rem 0 0.5rem;
-}
-.about__sabbatical-label {
-  margin: 0;
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--teal-700);
-  font-weight: 600;
-}
-.about__sabbatical-sub {
-  color: var(--muted);
-  margin: 0 0 0.75rem;
-  font-style: italic;
-}
-.about__link {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-weight: 500;
-}
-
-@media (max-width: 880px) {
-  .about__grid {
-    grid-template-columns: 1fr;
-  }
+.about__copy p:last-child {
+  margin-bottom: 0;
 }

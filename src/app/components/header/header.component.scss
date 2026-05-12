@@ -6,10 +6,10 @@
   backdrop-filter: saturate(140%) blur(8px);
   border-bottom: 1px solid transparent;
   transition: padding var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
-  padding-block: 1rem;
+  padding-block: 0.65rem;
 }
 .header.is-scrolled {
-  padding-block: 0.5rem;
+  padding-block: 0.4rem;
   border-bottom-color: var(--hair);
   box-shadow: var(--shadow-sm);
 }
@@ -33,12 +33,12 @@
 .header__initials {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--navy);
   color: #fff;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
 
