@@ -3,12 +3,12 @@ import type { I18nString } from '../models/types';
 export const profile = {
   name: 'Patrik Karabinoš',
   role: {
-    en: 'DevSecOps Engineer · DevOps & Java',
-    sk: 'DevSecOps inžinier · DevOps & Java',
+    en: 'DevSecOps Engineer · Full-Stack (Java + Angular)',
+    sk: 'DevSecOps inžinier · Full-Stack (Java + Angular)',
   } satisfies I18nString,
   tagline: {
-    en: 'DevSecOps-minded engineer with ~5 years of full-stack Java & Angular delivery, CI/CD, and application security.',
-    sk: 'DevSecOps inžinier s ~5 ročnými skúsenosťami v plno-stackovom vývoji v Jave a Angulari, CI/CD a aplikačnej bezpečnosti.',
+    en: 'Two equally strong tracks: ~5 years of full-stack Java + Angular delivery, and a hands-on DevOps / SecDevOps practice covering CI/CD, containers, IAM and application security.',
+    sk: 'Dva rovnocenné smery: ~5 rokov plno-stackového vývoja v Jave a Angulari a praktická DevOps / SecDevOps prax pokrývajúca CI/CD, kontajnery, IAM a aplikačnú bezpečnosť.',
   } satisfies I18nString,
   location: {
     en: 'Žilina, Slovakia',

@@ -2,6 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, Component, HostListener, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { profile } from '../../data/profile.data';
 import { LocaleService } from '../../services/locale.service';
+import { AnchorScrollDirective } from '../anchor-scroll.directive';
 import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
 
 interface NavItem {
@@ -13,7 +14,7 @@ interface NavItem {
   selector: 'app-header',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LangSwitchComponent],
+  imports: [LangSwitchComponent, AnchorScrollDirective],
   template: `
     <header class="header" [class.is-scrolled]="scrolled()">
       <div class="container header__inner">

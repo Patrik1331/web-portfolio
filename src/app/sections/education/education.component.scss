@@ -4,7 +4,7 @@
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 .education__grid--bottom {
-  margin-top: 2.5rem;
+  margin-top: 1.5rem;
 }
 @media (max-width: 880px) {
   .education__grid { grid-template-columns: 1fr; }

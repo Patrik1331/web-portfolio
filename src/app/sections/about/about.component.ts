@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AnchorScrollDirective } from '../../components/anchor-scroll.directive';
 import { aboutParagraphs, sabbatical } from '../../data/about.data';
 import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-about',
   standalone: true,
+  imports: [AnchorScrollDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="about" class="section section--alt">
