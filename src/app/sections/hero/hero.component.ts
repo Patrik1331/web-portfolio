@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { AnchorScrollDirective } from '../../components/anchor-scroll.directive';
 import { profile } from '../../data/profile.data';
 import { LocaleService } from '../../services/locale.service';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [AnchorScrollDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="top" class="hero section">

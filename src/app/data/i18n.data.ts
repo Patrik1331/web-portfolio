@@ -12,8 +12,8 @@ export const ui: Record<string, I18nString> = {
   hero_cta_download: { en: 'Download CV', sk: 'Stiahnuť CV' },
   hero_cta_contact: { en: 'Get in touch', sk: 'Kontaktovať ma' },
   hero_open_to: {
-    en: 'Open to DevOps / SecDevOps / DevSecOps roles',
-    sk: 'Otvorený pozíciám DevOps / SecDevOps / DevSecOps',
+    en: 'Open to DevOps / SecDevOps / DevSecOps · or Full-Stack Java + Angular roles',
+    sk: 'Otvorený pozíciám DevOps / SecDevOps / DevSecOps · alebo Full-Stack Java + Angular',
   },
 
   section_about: { en: 'About', sk: 'O mne' },
@@ -37,8 +37,8 @@ export const ui: Record<string, I18nString> = {
   section_contact: { en: 'Contact', sk: 'Kontakt' },
 
   contact_lede: {
-    en: 'Looking for a DevOps / SecDevOps / DevSecOps engineer? Reach me directly.',
-    sk: 'Hľadáte DevOps / SecDevOps / DevSecOps inžiniera? Ozvite sa mi priamo.',
+    en: 'Looking for a DevOps / SecDevOps / DevSecOps engineer — or a full-stack Java + Angular hire? Reach me directly.',
+    sk: 'Hľadáte DevOps / SecDevOps / DevSecOps inžiniera — alebo full-stack Java + Angular kolegu? Ozvite sa mi priamo.',
   },
   label_email: { en: 'Email', sk: 'E-mail' },
   label_phone: { en: 'Phone', sk: 'Telefón' },

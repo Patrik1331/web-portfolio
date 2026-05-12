@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AnchorScrollDirective } from '../../components/anchor-scroll.directive';
 import { workExperience } from '../../data/experience.data';
 import { sabbatical } from '../../data/about.data';
 import { LocaleService } from '../../services/locale.service';
@@ -6,6 +7,7 @@ import { LocaleService } from '../../services/locale.service';
 @Component({
   selector: 'app-experience',
   standalone: true,
+  imports: [AnchorScrollDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="experience" class="section section--alt">
