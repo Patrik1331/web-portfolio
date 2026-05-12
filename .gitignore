@@ -1,0 +1,69 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Angular
+/.angular/cache
+.angular/
+.sass-cache/
+connect.lock
+typings
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+pnpm-debug.log
+
+# SSR build artifacts
+/dist-server
+/.next
+/.nuxt
+
+# Prerender output
+/prerendered
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Test coverage / reports
+/coverage
+/libpeerconnection.log
+testem.log
+/lighthouse-reports
+
+# Environment & secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Misc
+.cache/
+.tmp/
+*.swp
