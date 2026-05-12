@@ -6,7 +6,6 @@ export const ui: Record<string, I18nString> = {
   nav_experience: { en: 'Experience', sk: 'Skúsenosti' },
   nav_personal: { en: 'Personal projects', sk: 'Osobné projekty' },
   nav_projects: { en: 'Projects', sk: 'Projekty' },
-  nav_education: { en: 'Education', sk: 'Vzdelanie' },
   nav_contact: { en: 'Contact', sk: 'Kontakt' },
 
   hero_cta_download: { en: 'Download CV', sk: 'Stiahnuť CV' },
@@ -18,7 +17,6 @@ export const ui: Record<string, I18nString> = {
 
   section_about: { en: 'About', sk: 'O mne' },
   section_skills: { en: 'Technical skills', sk: 'Technické zručnosti' },
-  section_softskills: { en: 'Soft skills', sk: 'Soft skills' },
   section_experience: { en: 'Work experience', sk: 'Pracovné skúsenosti' },
   section_personal: { en: 'Active personal projects', sk: 'Aktívne osobné projekty' },
   section_personal_lede: {
@@ -30,10 +28,6 @@ export const ui: Record<string, I18nString> = {
     en: 'Selected delivery work across public-sector and energy clients.',
     sk: 'Vybraný výber projektov pre verejnú správu a energetiku.',
   },
-  section_education: { en: 'Education', sk: 'Vzdelanie' },
-  section_languages: { en: 'Languages', sk: 'Jazyky' },
-  section_volunteer: { en: 'Volunteer', sk: 'Dobrovoľníctvo' },
-  section_interests: { en: 'Interests', sk: 'Záľuby' },
   section_contact: { en: 'Contact', sk: 'Kontakt' },
 
   contact_lede: {

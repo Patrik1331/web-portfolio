@@ -60,25 +60,3 @@ export interface CommercialProject {
   stack: readonly string[];
 }
 
-export interface EducationItem {
-  id: string;
-  school: I18nString;
-  degree: I18nString;
-  start: string;
-  end: string;
-  location: I18nString;
-}
-
-export interface LanguageItem {
-  language: I18nString;
-  level: I18nString;
-}
-
-export interface VolunteerItem {
-  role: I18nString;
-  org: I18nString;
-  start: string;
-  end: string;
-  location: string;
-  highlights: I18nList;
-}

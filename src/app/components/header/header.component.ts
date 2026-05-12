@@ -7,7 +7,7 @@ import { LangSwitchComponent } from '../lang-switch/lang-switch.component';
 
 interface NavItem {
   href: string;
-  key: 'nav_about' | 'nav_skills' | 'nav_experience' | 'nav_personal' | 'nav_projects' | 'nav_education' | 'nav_contact';
+  key: 'nav_about' | 'nav_skills' | 'nav_experience' | 'nav_personal' | 'nav_projects' | 'nav_contact';
 }
 
 @Component({
@@ -56,7 +56,6 @@ export class HeaderComponent implements OnInit {
     { href: '#experience', key: 'nav_experience' },
     { href: '#personal', key: 'nav_personal' },
     { href: '#projects', key: 'nav_projects' },
-    { href: '#education', key: 'nav_education' },
     { href: '#contact', key: 'nav_contact' },
   ];
 

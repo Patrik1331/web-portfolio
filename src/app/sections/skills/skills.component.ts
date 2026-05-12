@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { skills, softSkills } from '../../data/skills.data';
+import { skills } from '../../data/skills.data';
 import { LocaleService } from '../../services/locale.service';
 
 @Component({
@@ -26,15 +26,6 @@ import { LocaleService } from '../../services/locale.service';
             </article>
           }
         </div>
-
-        <div class="skills__soft">
-          <h3>{{ locale.ui('section_softskills') }}</h3>
-          <ul class="skills__list">
-            @for (item of softList(); track item) {
-              <li class="tag tag--teal">{{ item }}</li>
-            }
-          </ul>
-        </div>
       </div>
     </section>
   `,
@@ -43,5 +34,4 @@ import { LocaleService } from '../../services/locale.service';
 export class SkillsComponent {
   protected readonly locale = inject(LocaleService);
   protected readonly categories = skills;
-  softList = () => softSkills[this.locale.locale()];
 }

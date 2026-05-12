@@ -1,28 +1,45 @@
-.contact__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
-.contact__card {
-  display: block;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 1.25rem 1.5rem;
-}
-.contact__card:hover {
-  border-color: var(--teal);
-}
-.contact__label {
+.contact__list {
+  list-style: none;
   margin: 0;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 600;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.35rem 1.25rem;
 }
-.contact__value {
-  margin: 0.35rem 0 0;
-  color: var(--navy);
+.contact__row {
+  display: flex;
+  align-items: center;
+}
+.contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0;
+  color: var(--teal-700);
+  font-size: 0.92rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: color var(--transition);
   word-break: break-word;
+}
+.contact__link:hover,
+.contact__link:focus-visible {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact__link--static {
+  color: var(--muted);
+  font-weight: 400;
+  cursor: default;
+}
+.contact__link--static:hover {
+  color: var(--muted);
+  text-decoration: none;
+}
+.contact__icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: 0 0 18px;
 }
