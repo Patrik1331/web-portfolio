@@ -1,0 +1,25 @@
+.lang-switch {
+  display: inline-flex;
+  background: var(--navy-100);
+  border-radius: 99px;
+  padding: 2px;
+  gap: 2px;
+}
+.lang-switch__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.04em;
+}
+.lang-switch__btn.is-active {
+  background: var(--navy);
+  color: #fff;
+}
+.lang-switch__btn:hover:not(.is-active) {
+  background: rgba(37, 49, 69, 0.08);
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+.angular
+.git
+.github
+.idea
+.vscode
+*.log
+coverage
+lighthouse-reports
+prerendered
+README.md
+CLAUDE.md
+docs

@@ -1,0 +1,21 @@
+@media print {
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #ffffff;
+  }
+  app-header,
+  app-footer,
+  .lang-switch,
+  .theme-toggle,
+  .hero__ctas,
+  .skip-link {
+    display: none !important;
+  }
+  main, .main { padding: 0 !important; }
+  .section { padding: 1rem 0 !important; page-break-inside: avoid; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+  a { color: var(--ink); text-decoration: none; }
+  a[href]:after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+  h2, h3 { page-break-after: avoid; }
+  body { font-size: 11pt; line-height: 1.4; }
+}

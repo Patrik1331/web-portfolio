@@ -1,0 +1,79 @@
+.hero {
+  padding-top: clamp(2rem, 6vw, 4rem);
+  background:
+    radial-gradient(800px 400px at 110% -10%, rgba(58, 161, 142, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(37, 49, 69, 0.06), transparent 60%);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+.hero__badge {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.3rem 0.85rem;
+  background: var(--teal-100);
+  color: var(--teal-700);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: 99px;
+}
+.hero__name {
+  margin: 0 0 0.25rem;
+  letter-spacing: -0.015em;
+}
+.hero__role {
+  margin: 0 0 1rem;
+  color: var(--teal-700);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+.hero__tagline {
+  margin: 0 0 1.75rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+.hero__ctas {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.hero__contacts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.4rem 1.5rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.hero__contacts li strong { color: var(--navy); }
+
+.hero__photo img {
+  width: clamp(180px, 24vw, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  outline: 4px solid var(--teal);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 720px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .hero__photo {
+    order: -1;
+  }
+  .hero__photo img {
+    width: 160px;
+    margin: 0;
+  }
+}

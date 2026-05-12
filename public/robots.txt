@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karabinos.dev/sitemap.xml

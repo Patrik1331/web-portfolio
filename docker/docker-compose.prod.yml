@@ -1,0 +1,35 @@
+# Production docker-compose deployed on the VM.
+#
+# Assumes the host already runs Caddy outside Docker (or in its own stack) and
+# reverse-proxies multiple application containers to per-domain virtual hosts.
+# This compose file only owns the portfolio container — Caddy is not bundled
+# here on purpose. See docker/caddy/karabinos.dev.caddy for the host-side
+# Caddy snippet that points your domain at this container.
+#
+# The container binds to 127.0.0.1:<host-port> so it is NOT exposed publicly;
+# only the host Caddy (already on TLS for all apps) can reach it.
+
+services:
+  web-portfolio:
+    image: ${IMAGE:-ghcr.io/patrik1331/web-portfolio:latest}
+    container_name: web-portfolio
+    restart: unless-stopped
+    pull_policy: always
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      HOST: 0.0.0.0
+    ports:
+      # Bind only to loopback — Caddy on the host proxies into here.
+      - "127.0.0.1:${HOST_PORT:-4010}:4000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:4000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

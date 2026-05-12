@@ -1,0 +1,53 @@
+# Caddy site snippet for the web-portfolio container.
+#
+# Drop this file into your host's Caddy "sites-available" directory and
+# import it from the main Caddyfile, e.g. by adding:
+#
+#     import /etc/caddy/sites-enabled/*.caddy
+#
+# Then `sudo systemctl reload caddy`. Caddy will obtain a Let's Encrypt
+# certificate automatically as long as the DNS A/AAAA record for the domain
+# points at this VM.
+#
+# Replace `karabinos.dev` with the actual domain you point at this app.
+# The container binds to 127.0.0.1:4010 (see docker/docker-compose.prod.yml).
+
+karabinos.dev, www.karabinos.dev {
+    encode zstd gzip
+
+    # Reverse proxy → the SSR container on loopback
+    reverse_proxy 127.0.0.1:4010 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    # Security headers — applied per-app so we don't have to touch the global Caddyfile
+    header {
+        Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+        X-Content-Type-Options    "nosniff"
+        X-Frame-Options           "DENY"
+        Referrer-Policy           "strict-origin-when-cross-origin"
+        Permissions-Policy        "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy   "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        # Caddy's `header` directive replaces by default; remove its own server banner.
+        -Server
+    }
+
+    # Long cache for fingerprinted bundles + assets
+    @hashed path_regexp ^/.+-[A-Z0-9]{8,}\.(js|css|woff2?|jpg|jpeg|png|webp|avif|svg)$
+    header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+    # Healthcheck endpoint (the app root works fine — SSR responds with HTML)
+    handle_path /_health {
+        respond "ok" 200
+    }
+
+    # Friendly logging
+    log {
+        output file /var/log/caddy/karabinos.dev.log {
+            roll_size 10mb
+            roll_keep 5
+        }
+        format json
+    }
+}
